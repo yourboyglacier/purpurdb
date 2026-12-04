@@ -227,7 +227,7 @@ Times change with hardware, so take the absolute numbers as a reference. The com
 ```
 PurpurDB/
 ├── entities/
-│   └── purpur_vault.json
+│   └── pdb_vault.json
 ├── src/
 │   ├── index.js / index.d.ts
 │   ├── purpurdb.js / purpurdb.d.ts
