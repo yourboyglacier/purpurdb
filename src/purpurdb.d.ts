@@ -1,0 +1,51 @@
+export interface PurpurDBOptions {
+    shards?: number;
+    flushEvery?: number;
+    budgetMs?: number;
+}
+export declare function openInternal<T>(namespace: string, options?: PurpurDBOptions): PurpurDB<T>;
+export declare class PurpurDB<T = unknown> implements Iterable<[string, T]> {
+    readonly namespace: string;
+    private prefix;
+    private shardCount;
+    private flushEvery;
+    private budgetMs;
+    private store;
+    private encoded;
+    private shardKeys;
+    private dirty;
+    private headers;
+    private intervalId;
+    private shutdownSignal;
+    private shutdownHandler;
+    private disposed;
+    constructor(namespace: string, options?: PurpurDBOptions);
+    static namespaces(): string[];
+    static drop(namespace: string): void;
+    get size(): number;
+    get pending(): number;
+    get shards(): number;
+    get isDisposed(): boolean;
+    has(key: string): boolean;
+    get(key: string): T | undefined;
+    set(key: string, value: T): this;
+    update(key: string, updater: (value: T | undefined) => T | void, fallback?: T): T;
+    delete(key: string): boolean;
+    clear(): void;
+    keys(): IterableIterator<string>;
+    values(): IterableIterator<T>;
+    entries(): IterableIterator<[string, T]>;
+    forEach(callback: (value: T, key: string, db: this) => void): void;
+    [Symbol.iterator](): IterableIterator<[string, T]>;
+    flush(): number;
+    dispose(save?: boolean): void;
+    private assertOpen;
+    private shardOf;
+    private headerId;
+    private pageId;
+    private load;
+    private reshard;
+    private sweep;
+    private writeShard;
+    private tick;
+}
