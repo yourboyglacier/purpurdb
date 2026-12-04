@@ -1,0 +1,23 @@
+{
+  "name": "purpurdb",
+  "version": "1.0.0",
+  "description": "Fast key-value and item database for the Minecraft Bedrock Script API.",
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "files": ["src", "ts", "entities", "LICENSE", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch"
+  },
+  "keywords": ["minecraft", "bedrock", "script-api", "database", "dynamic-properties", "itemstack"],
+  "author": "yourboyglacier",
+  "license": "MIT",
+  "peerDependencies": {
+    "@minecraft/server": ">=2.0.0"
+  },
+  "devDependencies": {
+    "@minecraft/server": "^2.0.0",
+    "typescript": "^5.6.0"
+  }
+}
