@@ -28,7 +28,7 @@ SOFTWARE.
 import { EntityInventoryComponent, ItemStack, system, world } from "@minecraft/server";
 import { openInternal } from "./purpurdb.js";
 import { hash32, sleep, splitPages, validateNamespace } from "./utils.js";
-const ENTITY_TYPE = "purpur:vault";
+const ENTITY_TYPE = "pdb:vault";
 const SLOTS = 256;
 const DIMENSIONS = ["minecraft:overworld", "minecraft:nether", "minecraft:the_end"];
 const registry = new Map();
